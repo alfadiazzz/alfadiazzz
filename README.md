@@ -72,22 +72,35 @@ me = AlfaDiaz()
 
 ## 🚀 Featured Projects
 
-<p align="center">
-  <a href="https://github.com/alfadiazzz/PinjamLab">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=alfadiazzz&repo=PinjamLab&theme=tokyonight&hide_border=true" />
-  </a>
-  <a href="https://github.com/alfadiazzz/perpustakaan">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=alfadiazzz&repo=perpustakaan&theme=tokyonight&hide_border=true" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://github.com/alfadiazzz/kantor-ai">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=alfadiazzz&repo=kantor-ai&theme=tokyonight&hide_border=true" />
-  </a>
-  <a href="https://github.com/alfadiazzz/LogikaKu">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=alfadiazzz&repo=LogikaKu&theme=tokyonight&hide_border=true" />
-  </a>
-</p>
+<table align="center">
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/alfadiazzz/PinjamLab">🧪 PinjamLab</a></h3>
+      Computer lab booking system for students, with admin approval flow.<br/><br/>
+      <img src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white" />
+      <img src="https://img.shields.io/badge/Inertia-9553E9?style=flat-square&logo=inertia&logoColor=white" />
+      <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/alfadiazzz/perpustakaan">📚 Perpustakaan</a></h3>
+      Library management app with user/admin roles and JWT authentication.<br/><br/>
+      <img src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white" />
+      <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/alfadiazzz/kantor-ai">🤖 Kantor AI</a></h3>
+      A team of AI agents organized into departments: study, coding, and work.<br/><br/>
+      <img src="https://img.shields.io/badge/AI%20Agents-412991?style=flat-square&logo=openai&logoColor=white" />
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/alfadiazzz/LogikaKu">🧩 LogikaKu</a></h3>
+      Check out the repository for details.<br/><br/>
+      <img src="https://img.shields.io/github/last-commit/alfadiazzz/LogikaKu?style=flat-square&color=36BCF7" />
+    </td>
+  </tr>
+</table>
 
 <p align="center"><i>📊 Data analysis & machine learning projects — coming soon!</i></p>
 
@@ -96,8 +109,12 @@ me = AlfaDiaz()
 ## 📈 GitHub Analytics
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=alfadiazzz&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=alfadiazzz&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" />
+  <img width="98%" src="./profile-summary-card-output/tokyonight/0-profile-details.svg" />
+</p>
+<p align="center">
+  <img width="32%" src="./profile-summary-card-output/tokyonight/3-stats.svg" />
+  <img width="32%" src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" />
+  <img width="32%" src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" />
 </p>
 
 <p align="center">
