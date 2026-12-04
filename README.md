@@ -1,94 +1,127 @@
-<h1 align="center">Hi, I'm Muhammad Syahrial Alfadiaz 👋</h1>
-<h3 align="center">Aspiring Data Analyst & Data Scientist · IT Student @ Universitas Brawijaya</h3>
+<!-- Header -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=220&section=header&text=Muhammad%20Syahrial%20Alfadiaz&fontSize=38&fontColor=ffffff&fontAlignY=38&desc=Data%20Analyst%20%E2%80%A2%20Data%20Scientist%20in%20Progress&descAlignY=58&descSize=18&animation=fadeIn" alt="header" />
+</p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=500&lines=Turning+data+into+insights+%F0%9F%93%8A;Python+%7C+SQL+%7C+Machine+Learning;Always+learning%2C+always+building+%F0%9F%9A%80" alt="Typing SVG" />
+  <a href="https://github.com/alfadiazzz">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=print(%22Hello%2C+World!+%F0%9F%91%8B%22);Turning+raw+data+into+insights+%F0%9F%93%8A;Python+%E2%80%A2+SQL+%E2%80%A2+Machine+Learning+%F0%9F%A4%96;Always+learning%2C+always+building+%F0%9F%9A%80" alt="Typing SVG" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=alfadiazzz&color=36BCF7&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile views" />
+  <img src="https://img.shields.io/github/followers/alfadiazzz?label=FOLLOWERS&style=for-the-badge&color=2c5364&logo=github" alt="Followers" />
+  <img src="https://img.shields.io/badge/Malang-Indonesia-203a43?style=for-the-badge&logo=googlemaps&logoColor=white" alt="Location" />
 </p>
 
 ---
 
-### 🧑‍💻 About Me
+## 🧠 `whoami`
 
-- 🎓 Information Technology Education student at **Fakultas Ilmu Komputer, Universitas Brawijaya**
-- 📊 Learning to clean, analyze, and visualize data to find the story behind the numbers
-- 🤖 Exploring machine learning and predictive modeling
-- 🌐 Also build web apps with Laravel & React
-- 📍 Malang, Indonesia
+```python
+class AlfaDiaz:
+    def __init__(self):
+        self.name      = "Muhammad Syahrial Alfadiaz"
+        self.campus    = "Fakultas Ilmu Komputer, Universitas Brawijaya"
+        self.major     = "Information Technology Education"
+        self.role      = ["Data Analyst", "Data Scientist (in progress)"]
+        self.location  = "Malang, Indonesia 🇮🇩"
 
----
+    def current_focus(self):
+        return {
+            "analysis":       ["Data Cleaning", "EDA", "Visualization"],
+            "data_science":   ["Statistics", "Machine Learning"],
+            "side_quest":     ["Web Dev with Laravel & React"],
+        }
 
-### 🛠️ Tech Stack
+    def motto(self):
+        return "In God we trust. All others must bring data."
 
-**Data Analysis & Science**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
-
-**Databases & Querying**
-
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-
-**Visualization**
-
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white)
-![Tableau](https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=tableau&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![Excel](https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
-
-**Web Development**
-
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-
-**Tools**
-
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
-![Google Colab](https://img.shields.io/badge/Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+me = AlfaDiaz()
+```
 
 ---
 
-### 📂 Featured Projects
-
-| Project | Description | Tools |
-|---|---|---|
-| [🧪 PinjamLab](https://github.com/alfadiazzz/PinjamLab) | Computer lab booking system for students with admin approval | Laravel, Inertia, React |
-| [📚 Perpustakaan](https://github.com/alfadiazzz/perpustakaan) | Library management app with user/admin roles and JWT auth | Laravel |
-| [🤖 Kantor AI](https://github.com/alfadiazzz/kantor-ai) | A team of AI agents organized into departments | AI Agents |
-
-> 📊 Data analysis & machine learning projects coming soon!
-
----
-
-### 📈 GitHub Stats
+## 🛠️ Tech Stack
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=alfadiazzz&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub Stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=alfadiazzz&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
+  <b>Data & Machine Learning</b><br/><br/>
+  <img src="https://skillicons.dev/icons?i=python,sklearn,tensorflow&theme=dark" />
+  &nbsp;
+  <img height="48" src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+  <img height="48" src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" />
+  <img height="48" src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=alfadiazzz&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
+  <b>Database & Visualization</b><br/><br/>
+  <img src="https://skillicons.dev/icons?i=mysql,postgres&theme=dark" />
+  &nbsp;
+  <img height="48" src="https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=tableau&logoColor=white" />
+  <img height="48" src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" />
+  <img height="48" src="https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" />
+</p>
+
+<p align="center">
+  <b>Web Dev & Tools</b><br/><br/>
+  <img src="https://skillicons.dev/icons?i=laravel,php,react,js,tailwind,git,github,vscode&theme=dark" />
 </p>
 
 ---
 
-### 🌱 Currently Learning
+## 🚀 Featured Projects
 
-- Statistics for Data Science
-- Data visualization & storytelling
-- Machine learning fundamentals
+<p align="center">
+  <a href="https://github.com/alfadiazzz/PinjamLab">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=alfadiazzz&repo=PinjamLab&theme=tokyonight&hide_border=true" />
+  </a>
+  <a href="https://github.com/alfadiazzz/perpustakaan">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=alfadiazzz&repo=perpustakaan&theme=tokyonight&hide_border=true" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/alfadiazzz/kantor-ai">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=alfadiazzz&repo=kantor-ai&theme=tokyonight&hide_border=true" />
+  </a>
+  <a href="https://github.com/alfadiazzz/LogikaKu">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=alfadiazzz&repo=LogikaKu&theme=tokyonight&hide_border=true" />
+  </a>
+</p>
+
+<p align="center"><i>📊 Data analysis & machine learning projects — coming soon!</i></p>
+
+---
+
+## 📈 GitHub Analytics
+
+<p align="center">
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=alfadiazzz&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=alfadiazzz&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" />
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=alfadiazzz&theme=tokyonight&hide_border=true" />
+</p>
+
+<p align="center">
+  <img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=alfadiazzz&theme=tokyo-night&hide_border=true&area=true" />
+</p>
+
+---
+
+## 🐍 Contribution Snake
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alfadiazzz/alfadiazzz/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/alfadiazzz/alfadiazzz/output/github-snake.svg" />
+    <img alt="contribution snake" src="https://raw.githubusercontent.com/alfadiazzz/alfadiazzz/output/github-snake-dark.svg" />
+  </picture>
+</p>
 
 ---
 
 <p align="center">
-  <i>"In God we trust. All others must bring data." — W. Edwards Deming</i>
-</p>
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=alfadiazzz&color=36BCF7&style=flat-square&label=Profile+Views" alt="Profile views" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" alt="footer" />
 </p>
