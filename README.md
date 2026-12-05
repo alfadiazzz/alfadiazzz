@@ -72,6 +72,37 @@ me = AlfaDiaz()
 
 ## 🚀 Featured Projects
 
+### 📊 Data Projects
+
+<table align="center">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/alfadiazzz/olist-ecommerce-analytics">
+        <img src="https://raw.githubusercontent.com/alfadiazzz/olist-ecommerce-analytics/main/docs/dashboard.png" width="100%" />
+      </a>
+      <h3><a href="https://github.com/alfadiazzz/olist-ecommerce-analytics">🛒 Olist E-Commerce Analytics</a></h3>
+      SQL + Python analysis of 96K real marketplace orders: revenue drivers, customer retention, RFM segmentation, and how late deliveries hurt ratings.<br/><br/>
+      <a href="https://olist-ecommerce-analytics-dw9lqbcdzqsap7tthyiftx.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" /></a>
+      <img src="https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black" />
+      <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" />
+      <img src="https://img.shields.io/badge/Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white" />
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/alfadiazzz/eda-ipm-kemiskinan-ump">
+        <img src="https://raw.githubusercontent.com/alfadiazzz/eda-ipm-kemiskinan-ump/main/images/peta_rasio_ump.png" width="100%" />
+      </a>
+      <h3><a href="https://github.com/alfadiazzz/eda-ipm-kemiskinan-ump">🇮🇩 IPM, Poverty & Minimum Wage</a></h3>
+      Exploratory analysis of BPS data across 34 Indonesian provinces (2015–2024): do provinces with high HDI also have low poverty and higher minimum wages?<br/><br/>
+      <a href="https://eda-ipm-kemiskinan-ump-w2n7afd2pueuwe3ewowz7f.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" /></a>
+      <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" />
+      <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white" />
+      <img src="https://img.shields.io/badge/BPS%20Data-0B5394?style=flat-square" />
+    </td>
+  </tr>
+</table>
+
+### 🌐 Web & Other Projects
+
 <table align="center">
   <tr>
     <td width="50%" valign="top">
@@ -101,8 +132,6 @@ me = AlfaDiaz()
     </td>
   </tr>
 </table>
-
-<p align="center"><i>📊 Data analysis & machine learning projects — coming soon!</i></p>
 
 ---
 
