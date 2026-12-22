@@ -61,6 +61,10 @@ class StatsTest(unittest.TestCase):
 
 
 class CardsTest(unittest.TestCase):
+    def test_every_configured_technology_has_a_logo(self):
+        names = [n for items in CFG["stack"].values() for n in items]
+        self.assertEqual(stack(CFG).count('class="logo"'), len(names))
+
     def test_about_keeps_indent_and_escapes(self):
         svg = about('class A:\n    x = "<&>"')
         xml.dom.minidom.parseString(svg)

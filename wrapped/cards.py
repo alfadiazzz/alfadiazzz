@@ -1,5 +1,6 @@
 """Draw the wrapped cards as self-contained SVG."""
 import base64
+import re
 from html import escape
 from pathlib import Path
 
@@ -202,6 +203,24 @@ def journey(cfg):
     )
 
 
+# Chip label -> file in icons/ (Simple Icons 11, CC0).
+SLUGS = {"scikit-learn": "scikitlearn", "Tailwind CSS": "tailwindcss", "Power BI": "powerbi",
+         "Excel": "microsoftexcel", "VS Code": "visualstudiocode"}
+# SQL is a language without a logo, so it gets a plain database cylinder.
+DATABASE = ("M12 1C6.5 1 3 2.600 3 4.500S6.500 8 12 8s9-1.600 9-3.500S17.500 1 12 1ZM3 7.500V12c0 1.900 3.500 3.500 9 3.500s9-1.600 9-3.500"
+            "V7.500c-2 1.600-5.300 2.500-9 2.500S5 9.100 3 7.500ZM3 15v4.500C3 21.400 6.500 23 12 23s9-1.600 9-3.500V15c-2 1.600-5.300 2.500-9 2.500S5 16.600 3 15Z")
+
+
+def logo(name):
+    """Path data for a technology, or None when there is no logo (the chip then shows text only)."""
+    if name == "SQL":
+        return DATABASE
+    file = DIR / "icons" / f"{SLUGS.get(name, name.lower())}.svg"
+    if not file.is_file():
+        return None
+    return re.search(r'<path d="([^"]+)"', file.read_text(encoding="utf-8")).group(1)
+
+
 def stack(cfg):
     """Sixth card: one colour per group, chips wrap inside the margins."""
     parts, y = [], 200
@@ -212,11 +231,16 @@ def stack(cfg):
         x, y = 64, y + 44
         for item in items:
             label = cut(item, 24)
-            w = len(label) * 16 + 48  # mono font: every glyph is the same width
+            path = logo(item)
+            pad = 38 if path else 0
+            w = len(label) * 16 + 48 + pad  # mono font: every glyph is the same width
             if x + w > 1136:
                 x, y = 64, y + 66
-            row += [rect(x, y, w, 54, fill, 27),
-                    text(x + w / 2, y + 35, label, 23, ink, extra='text-anchor="middle"')]
+            row.append(rect(x, y, w, 54, fill, 27))
+            if path:
+                row.append(f'<path class="logo" transform="translate({x + 24} {y + 14}) scale(1.1)" '
+                           f'fill="{ink}" d="{path}"/>')
+            row.append(text(x + pad + (w - pad) / 2, y + 35, label, 23, ink, extra='text-anchor="middle"'))
             x += w + 12
         parts.append(fade(i + 2, *row))
         y += 100
