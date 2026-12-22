@@ -48,6 +48,12 @@ class StatsTest(unittest.TestCase):
         s = summarize(user_with({}, [("rahasia", 9, True), ("umum", 1, False)]), TODAY)
         self.assertEqual(s["top_repos"], [("umum", 1, "Python")])
 
+    def test_private_repo_stars_not_counted(self):
+        user = user_with({})
+        user["repositories"]["nodes"] = [
+            {"isPrivate": private, "stargazerCount": 2, "languages": {"edges": []}} for private in (True, False)]
+        self.assertEqual(summarize(user, TODAY)["stars"], 2)
+
     def test_api_error_raises(self):
         body = io.BytesIO(json.dumps({"errors": [{"message": "Bad credentials"}]}).encode())
         with patch("urllib.request.urlopen", return_value=body), self.assertRaises(RuntimeError):
@@ -55,6 +61,14 @@ class StatsTest(unittest.TestCase):
 
 
 class CardsTest(unittest.TestCase):
+    def test_long_journey_row_moves_role_below_name(self):
+        cfg = {"journey": [{"name": "Himpunan Mahasiswa Teknologi", "role": "Information Technology Education",
+                            "period": "2025 to now"}]}
+        self.assertNotIn('text-anchor="end"', journey(cfg))
+
+    def test_long_display_name_stays_clear_of_shapes(self):
+        self.assertNotIn("Muhammad S", hero({**CFG, "displayName": "Muhammad Syahrial"}, 2026))
+
     def test_journey_marks_only_ongoing_rows(self):
         cfg = {"journey": [{"name": "A", "role": "r", "period": "2025 to now"},
                            {"name": "B", "role": "r", "period": "2024"}]}

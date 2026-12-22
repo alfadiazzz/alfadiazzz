@@ -21,7 +21,7 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
     }
     publicRepos: repositories(privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
-      nodes { stargazerCount languages(first: 10) { edges { size node { name } } } }
+      nodes { isPrivate stargazerCount languages(first: 10) { edges { size node { name } } } }
     }
   }
 }
@@ -101,7 +101,7 @@ def summarize(user, today):
         "best_month": (MONTHS[best_month], months[best_month]),
         "best_day": (DAYS[best_day], weekdays[best_day]),
         "biggest_day": (biggest, days.get(biggest, 0)),
-        "stars": sum(r["stargazerCount"] for r in user["repositories"]["nodes"]),
+        "stars": sum(r["stargazerCount"] for r in user["repositories"]["nodes"] if not r.get("isPrivate")),
         "languages": [(name, round(size * 100 / all_bytes)) for name, size in sizes.most_common(5)],
         "top_repos": sorted(repos, key=lambda r: -r[1])[:4],
         "prs": year["totalPullRequestContributions"],

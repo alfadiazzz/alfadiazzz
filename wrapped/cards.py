@@ -58,7 +58,7 @@ def card(index, height, background, foreground, label, *parts):
 
 
 def hero(cfg, year):
-    name = cut(cfg["displayName"], 12)
+    name = cut(cfg["displayName"], 8)
     return card(
         0, 640, INK, PAPER, f"{name}'s GitHub Wrapped {year}",
         fade(0, text(64, 130, f"GITHUB WRAPPED · @{cfg['login'].upper()}", 22, LIME)),
@@ -179,16 +179,20 @@ def journey(cfg):
     for i, item in enumerate(cfg["journey"]):
         y = 222 + i * 100
         name = cut(item["name"], 24)
+        right = f"{cut(item['role'], 34)} · {item['period']}".upper()
+        ongoing = item["period"].lower().endswith("now")
+        # shortcut: widths estimated from character counts; measure glyphs if rows ever overlap.
+        end = 136 + len(name) * 23 + (100 if ongoing else 0)
+        below = end + 20 > 1136 - len(right) * 11
         parts = [rect(64, y, 1072, 2, INK, 1, 'opacity=".15"'),
                  text(66, y + 66, f"{i + 1:02}", 22, INK, extra='opacity=".5"'),
-                 text(136, y + 68, name, 46, INK, "black"),
-                 text(1136, y + 64, f"{cut(item['role'], 34)} · {item['period']}".upper(), 16, INK,
-                      extra='opacity=".7" text-anchor="end"')]
-        if item["period"].lower().endswith("now"):
-            # shortcut: pill position estimated from character count; measure glyphs if it ever overlaps.
-            px = min(136 + len(name) * 24 + 20, 620)
-            parts += [rect(px, y + 36, 76, 34, LIME, 17),
-                      text(px + 38, y + 59, "NOW", 16, INK, extra='text-anchor="middle"')]
+                 text(136, y + (54 if below else 68), name, 46, INK, "black"),
+                 text(138 if below else 1136, y + (84 if below else 64), right, 16, INK,
+                      extra='opacity=".7"' + ('' if below else ' text-anchor="end"'))]
+        if ongoing:
+            px, py = 136 + len(name) * 23 + 20, y + (22 if below else 36)
+            parts += [rect(px, py, 76, 34, LIME, 17),
+                      text(px + 38, py + 23, "NOW", 16, INK, extra='text-anchor="middle"')]
         rows.append(fade(i + 2, *parts))
     return card(
         3, 260 + 100 * len(cfg["journey"]), PAPER, INK, "Journey so far",
