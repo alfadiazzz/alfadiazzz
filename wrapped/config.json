@@ -1,0 +1,12 @@
+{
+  "login": "alfadiazzz",
+  "displayName": "Diaz",
+  "tagline": "IT Education student at UB. Aspiring data scientist, Malang.",
+  "year": null,
+  "journey": [
+    { "name": "Dicoding Academy", "role": "Data Science Fundamentals", "period": "2026" },
+    { "name": "Filkom League", "role": "Staff of Event", "period": "2026" },
+    { "name": "BCC FILKOM UB", "role": "Data Science Mini Bootcamp", "period": "2025" },
+    { "name": "Universitas Brawijaya", "role": "IT Education student", "period": "2025 to now" }
+  ]
+}

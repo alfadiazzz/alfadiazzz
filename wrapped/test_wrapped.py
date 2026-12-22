@@ -1,0 +1,70 @@
+import io
+import json
+import unittest
+import xml.dom.minidom
+from datetime import date
+from unittest.mock import patch
+
+from cards import CFG_PATH, hero, journey, stats_card, top
+from stats import fetch, summarize
+
+TODAY = date(2026, 12, 22)
+CFG = json.loads(CFG_PATH.read_text())
+
+
+def user_with(days, repos=()):
+    return {
+        "contributionsCollection": {
+            "contributionCalendar": {"weeks": [{"contributionDays": [
+                {"date": d, "contributionCount": n} for d, n in sorted(days.items())
+            ]}]},
+            "commitContributionsByRepository": [
+                {"repository": {"name": name, "isPrivate": private, "primaryLanguage": {"name": "Python"}},
+                 "contributions": {"totalCount": n}}
+                for name, n, private in repos
+            ],
+            "totalPullRequestContributions": 0,
+            "totalPullRequestReviewContributions": 0,
+        },
+        "repositories": {"nodes": []},
+    }
+
+
+class StatsTest(unittest.TestCase):
+    def test_empty_account(self):
+        s = summarize(user_with({}), TODAY)
+        self.assertEqual((s["total"], s["longest_streak"], s["current_streak"]), (0, 0, 0))
+        self.assertEqual(s["personality"], "Just Getting Started")
+
+    def test_today_without_commit_keeps_streak(self):
+        days = {"2026-12-20": 1, "2026-12-21": 2, "2026-12-22": 0}
+        s = summarize(user_with(days), TODAY)
+        self.assertEqual((s["current_streak"], s["longest_streak"], s["total"]), (2, 2, 3))
+        self.assertEqual(s["best_month"], ("December", 3))
+
+    def test_private_repo_names_never_shown(self):
+        s = summarize(user_with({}, [("rahasia", 9, True), ("umum", 1, False)]), TODAY)
+        self.assertEqual(s["top_repos"], [("umum", 1, "Python")])
+
+    def test_api_error_raises(self):
+        body = io.BytesIO(json.dumps({"errors": [{"message": "Bad credentials"}]}).encode())
+        with patch("urllib.request.urlopen", return_value=body), self.assertRaises(RuntimeError):
+            fetch("x", "bad", 2026)
+
+
+class CardsTest(unittest.TestCase):
+    def test_all_cards_are_valid_svg_for_empty_account(self):
+        s = summarize(user_with({}), TODAY)
+        for svg in (hero(CFG, 2026), stats_card(CFG, s), top(CFG, s), journey(CFG)):
+            xml.dom.minidom.parseString(svg)
+
+    def test_text_is_escaped_and_long_names_cut(self):
+        s = summarize(user_with({}, [('a&<"' + "x" * 80, 3, False)]), TODAY)
+        svg = top(CFG, s)
+        xml.dom.minidom.parseString(svg)
+        self.assertNotIn("x" * 60, svg)
+        self.assertIn("…", svg)
+
+
+if __name__ == "__main__":
+    unittest.main()
