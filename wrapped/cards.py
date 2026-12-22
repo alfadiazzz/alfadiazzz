@@ -1,4 +1,4 @@
-"""Draw the four wrapped cards as self-contained SVG."""
+"""Draw the wrapped cards as self-contained SVG."""
 import base64
 from html import escape
 from pathlib import Path
@@ -49,8 +49,8 @@ def fade(step, *parts):
 def card(index, height, background, foreground, label, *parts):
     """Rounded card with the story-style progress bar; segments up to `index` are filled."""
     bars = "".join(
-        rect(40 + i * 226, 36, 214, 6, foreground, 3, "" if i <= index else 'opacity=".2"')
-        for i in range(5)
+        rect(round(40 + i * 188.7, 1), 36, 176.7, 6, foreground, 3, "" if i <= index else 'opacity=".2"')
+        for i in range(6)
     )
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
             f'viewBox="0 0 {WIDTH} {height}" role="img" aria-label="{escape(label)}">'
@@ -203,7 +203,7 @@ def journey(cfg):
 
 
 def stack(cfg):
-    """Fifth card: one colour per group, chips wrap inside the margins."""
+    """Sixth card: one colour per group, chips wrap inside the margins."""
     parts, y = [], 200
     for i, (group, items) in enumerate(cfg["stack"].items()):
         fill = SERIES[i % len(SERIES)]
@@ -221,8 +221,25 @@ def stack(cfg):
         parts.append(fade(i + 2, *row))
         y += 100
     return card(
-        4, y, INK, PAPER, "Tech stack: " + ", ".join(n for items in cfg["stack"].values() for n in items),
+        5, y, INK, PAPER, "Tech stack: " + ", ".join(n for items in cfg["stack"].values() for n in items),
         fade(0, text(64, 112, "THE LINEUP", 20, LIME)),
         fade(1, text(60, 176, "Tech stack", 60, PAPER, "black")),
         *parts,
+    )
+
+
+def about(code):
+    """The About me Python snippet, shown as a code card. Lines longer than 76 characters are cut."""
+    lines = code.rstrip().splitlines()
+    rows = []
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        fill = BLUE if stripped.startswith(("class ", "def ")) else INK
+        rows.append(text(64, 232 + i * 32, cut(line, 76), 20, fill, extra='xml:space="preserve"')
+                    .replace(f'letter-spacing="{FONTS["mono"][1] * 20:.2f}"', 'letter-spacing="1.20"'))
+    return card(
+        4, 260 + 32 * len(lines), LILAC, INK, "About me, the Python version",
+        fade(0, text(64, 112, "ABOUT ME", 20, INK)),
+        fade(1, text(60, 176, "The Python version", 60, INK, "black")),
+        fade(2, *rows),
     )

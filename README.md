@@ -18,38 +18,12 @@
   <br /><br />
   <img src="wrapped/cards/journey.svg" width="100%" alt="Journey so far: Universitas Brawijaya, BCC FILKOM UB, Filkom League, Dicoding Academy" />
   <br /><br />
+  <img src="wrapped/cards/about.svg" width="100%" alt="About me: Muhammad Syahrial Alfadiaz, Information Technology Education at Fakultas Ilmu Komputer, Universitas Brawijaya. Data analyst and data scientist in progress, Malang." />
+  <br /><br />
   <img src="wrapped/cards/stack.svg" width="100%" alt="Tech stack: Python, SQL, PHP, JavaScript, Pandas, NumPy, scikit-learn, TensorFlow, Streamlit, Plotly, Laravel, React, Tailwind CSS, MySQL, PostgreSQL, DuckDB, Tableau, Power BI, Excel, Git, GitHub, VS Code, Jupyter" />
 </div>
 
 <br />
-
-<details>
-<summary><b>About me, the Python version</b></summary>
-<br>
-
-```python
-class AlfaDiaz:
-    def __init__(self):
-        self.name      = "Muhammad Syahrial Alfadiaz"
-        self.campus    = "Fakultas Ilmu Komputer, Universitas Brawijaya"
-        self.major     = "Information Technology Education"
-        self.role      = ["Data Analyst", "Data Scientist (in progress)"]
-        self.location  = "Malang, Indonesia 🇮🇩"
-
-    def current_focus(self):
-        return {
-            "analysis":       ["Data Cleaning", "EDA", "Visualization"],
-            "data_science":   ["Statistics", "Machine Learning"],
-            "side_quest":     ["Web Dev with Laravel & React"],
-        }
-
-    def motto(self):
-        return "In God we trust. All others must bring data."
-
-me = AlfaDiaz()
-```
-
-</details>
 
 <br />
 

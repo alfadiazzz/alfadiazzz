@@ -1,0 +1,19 @@
+class AlfaDiaz:
+    def __init__(self):
+        self.name      = "Muhammad Syahrial Alfadiaz"
+        self.campus    = "Fakultas Ilmu Komputer, Universitas Brawijaya"
+        self.major     = "Information Technology Education"
+        self.role      = ["Data Analyst", "Data Scientist (in progress)"]
+        self.location  = "Malang, Indonesia 🇮🇩"
+
+    def current_focus(self):
+        return {
+            "analysis":       ["Data Cleaning", "EDA", "Visualization"],
+            "data_science":   ["Statistics", "Machine Learning"],
+            "side_quest":     ["Web Dev with Laravel & React"],
+        }
+
+    def motto(self):
+        return "In God we trust. All others must bring data."
+
+me = AlfaDiaz()

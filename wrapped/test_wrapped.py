@@ -5,7 +5,7 @@ import xml.dom.minidom
 from datetime import date
 from unittest.mock import patch
 
-from cards import CFG_PATH, hero, journey, stack, stats_card, top
+from cards import CFG_PATH, about, hero, journey, stack, stats_card, top
 from stats import fetch, summarize
 
 TODAY = date(2026, 12, 22)
@@ -61,6 +61,12 @@ class StatsTest(unittest.TestCase):
 
 
 class CardsTest(unittest.TestCase):
+    def test_about_keeps_indent_and_escapes(self):
+        svg = about('class A:\n    x = "<&>"')
+        xml.dom.minidom.parseString(svg)
+        self.assertIn('xml:space="preserve"', svg)
+        self.assertIn("    x = ", svg)
+
     def test_stack_wraps_chips_inside_the_card(self):
         svg = stack({"stack": {"Tools": [f"Tool number {i}" for i in range(20)]}})
         rects = xml.dom.minidom.parseString(svg).getElementsByTagName("rect")
