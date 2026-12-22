@@ -6,7 +6,7 @@ import random
 import sys
 from datetime import date, datetime, timedelta, timezone
 
-from cards import CFG_PATH, DIR, hero, journey, stats_card, text, top
+from cards import CFG_PATH, DIR, hero, journey, stack, stats_card, text, top
 from stats import fetch, summarize
 
 
@@ -42,7 +42,7 @@ def main():
     s = summarize(user, today)
 
     # Build everything before writing, so a failure never leaves half-updated cards.
-    cards = {"hero": hero(cfg, year), "stats": stats_card(cfg, s), "top": top(cfg, s), "journey": journey(cfg)}
+    cards = {"hero": hero(cfg, year), "stats": stats_card(cfg, s), "top": top(cfg, s), "journey": journey(cfg), "stack": stack(cfg)}
     out = DIR / "cards"
     out.mkdir(exist_ok=True)
     for name, svg in cards.items():

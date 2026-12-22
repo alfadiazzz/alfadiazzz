@@ -200,3 +200,29 @@ def journey(cfg):
         fade(1, text(60, 190, "Top artists, journey edition", 68, INK, "black")),
         *rows,
     )
+
+
+def stack(cfg):
+    """Fifth card: one colour per group, chips wrap inside the margins."""
+    parts, y = [], 200
+    for i, (group, items) in enumerate(cfg["stack"].items()):
+        fill = SERIES[i % len(SERIES)]
+        ink = PAPER if fill == BLUE else INK
+        row = [text(64, y + 24, group.upper(), 20, PAPER)]
+        x, y = 64, y + 44
+        for item in items:
+            label = cut(item, 24)
+            w = len(label) * 16 + 48  # mono font: every glyph is the same width
+            if x + w > 1136:
+                x, y = 64, y + 66
+            row += [rect(x, y, w, 54, fill, 27),
+                    text(x + w / 2, y + 35, label, 23, ink, extra='text-anchor="middle"')]
+            x += w + 12
+        parts.append(fade(i + 2, *row))
+        y += 100
+    return card(
+        4, y, INK, PAPER, "Tech stack: " + ", ".join(n for items in cfg["stack"].values() for n in items),
+        fade(0, text(64, 112, "THE LINEUP", 20, LIME)),
+        fade(1, text(60, 176, "Tech stack", 60, PAPER, "black")),
+        *parts,
+    )
