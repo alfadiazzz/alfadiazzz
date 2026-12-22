@@ -74,6 +74,27 @@ def hero(cfg, year):
     )
 
 
+def sparkle(x, y, r, fill):
+    k = r / 6
+    return (f'<path d="M{x} {y - r}Q{x + k} {y - k} {x + r} {y}Q{x + k} {y + k} {x} {y + r}'
+            f'Q{x - k} {y + k} {x - r} {y}Q{x - k} {y - k} {x} {y - r}Z" fill="{fill}"/>')
+
+
+def heatmap(calendar, y):
+    """GitHub-style grid: one column per week, Sunday on top."""
+    if not calendar:
+        return ""
+    first = calendar[0][0]
+    offset = (first.weekday() + 1) % 7
+    peak = max(n for _, n in calendar) or 1
+    cells = []
+    for i, (_, n) in enumerate(calendar):
+        column, row = divmod(i + offset, 7)
+        fill, opacity = (LIME, 0.4 + 0.6 * n / peak) if n else (PAPER, 0.08)
+        cells.append(rect(42 + column * 21, y + row * 21, 17, 17, fill, 4, f'opacity="{opacity:.2f}"'))
+    return "".join(cells)
+
+
 def stats_card(cfg, s):
     peak = max(s["months"]) or 1
     bars = []
@@ -81,43 +102,51 @@ def stats_card(cfg, s):
         h = 8 + 92 * n / peak
         x = 74 + i * 54
         opacity = "" if n == peak else 'opacity=".35"'
-        bars.append(rect(x, round(442 - h, 1), 40, round(h, 1), INK, 8, opacity))
-        bars.append(text(x + 20, 478, "JFMAMJJASOND"[i], 18, INK, extra='text-anchor="middle"'))
+        bars.append(rect(x, round(372 - h, 1), 40, round(h, 1), INK, 8, opacity))
+        bars.append(text(x + 20, 406, "JFMAMJJASOND"[i], 18, INK, extra='text-anchor="middle"'))
 
-    def tile(x, y, w, h, fill, label, big, note, size=110):
-        return (rect(x, y, w, h, fill) + text(x + 36, y + 52, label, 20, INK)
-                + text(x + 32, y + h - 74, big, size, INK, "black")
-                + text(x + 36, y + h - 30, note, 20, INK))
+    def tile(x, fill, ink, label, big, note):
+        return (rect(x, 454, 362, 286, fill) + text(x + 36, 506, label, 20, ink)
+                + text(x + 32, 656, big, 110, ink, "black")
+                + text(x + 36, 710, note, 18, ink))
 
-    languages, x = [], 40
+    languages, legend, x, cx = [], [], 40, 40
     total_pct = sum(p for _, p in s["languages"]) or 1
     for i, (name, pct) in enumerate(s["languages"]):
         w = 1120 * pct / total_pct
-        languages.append(rect(round(x, 1), 820, round(max(w - 6, 2), 1), 28, SERIES[i], 8))
-        cx = 40 + i * 226
-        languages.append(f'<circle cx="{cx + 8}" cy="884" r="8" fill="{SERIES[i]}"/>')
-        languages.append(text(cx + 26, 892, f"{cut(name, 10)} {pct}%", 19, PAPER))
+        languages.append(rect(round(x, 1), 846, round(max(w - 3, 2), 1), 36, SERIES[i], 8))
+        label = f"{cut(name, 10)} {pct}%".upper()
+        legend.append(rect(cx, 912, 18, 18, SERIES[i], 4) + text(cx + 28, 928, label, 18, PAPER))
         x += w
+        cx += 56 + len(label) * 13
+    leader = s["languages"][0][0] if s["languages"] else "None yet"
 
     year = s["today"].year
     return card(
-        1, 1000, INK, PAPER, f"GitHub stats {year}: {s['total']} contributions",
-        fade(0, rect(40, 76, 700, 430, LIME), text(74, 132, "CONTRIBUTIONS", 20, INK),
-             text(68, 310, s["total"], 180, INK, "black"), *bars),
-        fade(1, rect(764, 76, 396, 430, PINK), text(800, 132, "LONGEST STREAK", 20, INK),
-             text(794, 310, s["longest_streak"], 180, INK, "black"),
-             text(800, 380, "days in a row", 40, INK, "semi"),
-             text(800, 468, f"CURRENT STREAK: {s['current_streak']} DAYS", 20, INK)),
-        fade(2, tile(40, 530, 368, 240, LILAC, "BEST MONTH", s["best_month"][0][:3],
+        1, 1440, INK, PAPER, f"GitHub stats {year}: {s['total']} contributions",
+        fade(0, rect(40, 70, 700, 360, LIME), text(74, 122, "CONTRIBUTIONS", 20, INK),
+             text(68, 262, s["total"], 160, INK, "black"), *bars),
+        fade(1, rect(764, 70, 396, 360, PINK), text(800, 122, "LONGEST STREAK", 20, INK),
+             text(794, 262, s["longest_streak"], 160, INK, "black"),
+             text(800, 320, "days in a row", 40, INK, "semi"),
+             text(800, 398, f"CURRENT STREAK: {s['current_streak']} DAYS", 20, INK)),
+        fade(2, tile(40, LILAC, INK, "BEST MONTH", s["best_month"][0][:3],
                      f"{s['best_month'][1]} CONTRIBUTIONS")),
-        fade(3, tile(426, 530, 314, 240, ORANGE, "BEST DAY", s["best_day"][0][:3],
-                     f"{s['best_day'][1]} CONTRIBUTIONS")),
-        fade(4, tile(764, 530, 396, 240, PAPER, "STARS EARNED", s["stars"], "ACROSS YOUR REPOS")),
-        fade(5, text(40, 804, "TOP LANGUAGES", 20, PAPER), *languages),
-        fade(6, text(40, 946, "CODING PERSONALITY", 20, LIME),
-             text(1160, 950, s["personality"], 46, PAPER, "black", 'text-anchor="end"')),
-        text(40, 982, f"GITHUB.COM/{cfg['login'].upper()}", 16, PAPER, extra='opacity=".55"'),
-        text(1160, 982, f"1 JAN TO {s['today']:%-d %b %Y}".upper(), 16, PAPER,
+        fade(3, tile(419, ORANGE, INK, "BEST DAY", s["best_day"][0][:3],
+                     f"{s['best_day'][1]} ON {s['best_day'][0].upper()}S")),
+        fade(4, tile(798, BLUE, PAPER, "STARS", s["stars"], f"ACROSS {s['public_repos']} PUBLIC REPOS"),
+             sparkle(1100, 514, 34, LIME)),
+        fade(5, text(40, 812, "TOP LANGUAGES", 20, PAPER),
+             text(1160, 818, cut(leader, 20), 52, PAPER, "black", 'text-anchor="end"'),
+             *languages, *legend),
+        fade(6, rect(40, 978, 1120, 114, "none", 57, f'stroke="{PAPER}" stroke-width="4"'),
+             text(88, 1042, "CODING PERSONALITY", 20, PAPER),
+             text(1112, 1052, s["personality"], 52, PAPER, "black", 'text-anchor="end"'),
+             text(600, 1146, f"Active on {s['active_days']} days this year.", 30, PAPER, "semi",
+                  'text-anchor="middle" opacity=".75"')),
+        fade(7, heatmap(s["calendar"], 1190)),
+        text(40, 1400, f"GITHUB.COM/{cfg['login'].upper()}", 16, PAPER, extra='opacity=".55"'),
+        text(1160, 1400, f"1 JAN TO {s['today']:%-d %b %Y}".upper(), 16, PAPER,
              extra='opacity=".55" text-anchor="end"'),
     )
 
@@ -133,13 +162,13 @@ def top(cfg, s):
         repos = [fade(1, text(64, 200, "No public commits yet", 38, PAPER, "semi"))]
 
     day, count = s["biggest_day"]
-    numbers = [(s["prs"], "PULL REQUESTS OPENED"), (s["reviews"], "CODE REVIEWS"),
+    numbers = [(s["active_days"], "DAYS YOU SHIPPED CODE"), (s["prs"], "PULL REQUESTS OPENED"), (s["reviews"], "CODE REVIEWS"),
                (count, f"ON {day:%-d %b}, YOUR BIGGEST DAY".upper())]
-    right = [fade(i + 2, text(720, 208 + i * 125, n, 64, PAPER, "black"),
-                  text(722, 244 + i * 125, label, 18, PAPER))
+    right = [fade(i + 2, text(720, 200 + i * 104, n, 56, PAPER, "black"),
+                  text(722, 232 + i * 104, label, 18, PAPER))
              for i, (n, label) in enumerate(numbers)]
     return card(
-        2, 580, BLUE, PAPER, "Top repos and numbers this year",
+        2, 610, BLUE, PAPER, "Top repos and numbers this year",
         fade(0, text(64, 112, "TOP REPOS", 20, LIME), text(720, 112, "BY THE NUMBERS", 20, LIME)),
         *repos, *right,
     )
@@ -148,18 +177,22 @@ def top(cfg, s):
 def journey(cfg):
     rows = []
     for i, item in enumerate(cfg["journey"]):
-        y = 260 + i * 110
-        rows.append(fade(
-            i + 2,
-            rect(64, y - 44, 1072, 2, INK, 1, 'opacity=".15"'),
-            f'<circle cx="84" cy="{y + 6}" r="16" fill="{SERIES[i % len(SERIES)]}"/>',
-            text(128, y + 8, cut(item["name"], 30), 40, INK, "black"),
-            text(130, y + 40, cut(item["role"], 50), 22, INK, "semi", 'opacity=".7"'),
-            text(1136, y + 14, item["period"].upper(), 20, INK, extra='text-anchor="end"'),
-        ))
+        y = 222 + i * 100
+        name = cut(item["name"], 24)
+        parts = [rect(64, y, 1072, 2, INK, 1, 'opacity=".15"'),
+                 text(66, y + 66, f"{i + 1:02}", 22, INK, extra='opacity=".5"'),
+                 text(136, y + 68, name, 46, INK, "black"),
+                 text(1136, y + 64, f"{cut(item['role'], 34)} · {item['period']}".upper(), 16, INK,
+                      extra='opacity=".7" text-anchor="end"')]
+        if item["period"].lower().endswith("now"):
+            # shortcut: pill position estimated from character count; measure glyphs if it ever overlaps.
+            px = min(136 + len(name) * 24 + 20, 620)
+            parts += [rect(px, y + 36, 76, 34, LIME, 17),
+                      text(px + 38, y + 59, "NOW", 16, INK, extra='text-anchor="middle"')]
+        rows.append(fade(i + 2, *parts))
     return card(
-        3, 200 + 110 * len(cfg["journey"]), PAPER, INK, "Journey so far",
-        fade(0, text(64, 112, "ALL TIME", 20, INK)),
-        fade(1, text(60, 176, "The journey so far", 60, INK, "black")),
+        3, 260 + 100 * len(cfg["journey"]), PAPER, INK, "Journey so far",
+        fade(0, text(64, 126, "ALL TIME", 20, INK)),
+        fade(1, text(60, 190, "Top artists, journey edition", 68, INK, "black")),
         *rows,
     )

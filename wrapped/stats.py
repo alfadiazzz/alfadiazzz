@@ -19,6 +19,7 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
       totalPullRequestContributions
       totalPullRequestReviewContributions
     }
+    publicRepos: repositories(privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
       nodes { stargazerCount languages(first: 10) { edges { size node { name } } } }
     }
@@ -107,4 +108,7 @@ def summarize(user, today):
         "reviews": year["totalPullRequestReviewContributions"],
         "personality": personality,
         "today": today,
+        "calendar": sorted(days.items()),
+        "active_days": sum(1 for n in days.values() if n),
+        "public_repos": user["publicRepos"]["totalCount"],
     }

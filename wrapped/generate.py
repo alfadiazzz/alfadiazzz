@@ -25,6 +25,7 @@ def demo_user(today):
             "totalPullRequestContributions": 3,
             "totalPullRequestReviewContributions": 1,
         },
+        "publicRepos": {"totalCount": 10},
         "repositories": {"nodes": [{"stargazerCount": 0, "languages": {"edges": [
             {"size": size, "node": {"name": name}} for name, size in
             [("Python", 40), ("PHP", 30), ("TypeScript", 15), ("Jupyter Notebook", 10), ("Blade", 5)]]}}]},

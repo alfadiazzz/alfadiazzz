@@ -27,6 +27,7 @@ def user_with(days, repos=()):
             "totalPullRequestReviewContributions": 0,
         },
         "repositories": {"nodes": []},
+        "publicRepos": {"totalCount": 7},
     }
 
 
@@ -41,6 +42,7 @@ class StatsTest(unittest.TestCase):
         s = summarize(user_with(days), TODAY)
         self.assertEqual((s["current_streak"], s["longest_streak"], s["total"]), (2, 2, 3))
         self.assertEqual(s["best_month"], ("December", 3))
+        self.assertEqual((s["active_days"], len(s["calendar"]), s["public_repos"]), (2, 3, 7))
 
     def test_private_repo_names_never_shown(self):
         s = summarize(user_with({}, [("rahasia", 9, True), ("umum", 1, False)]), TODAY)
@@ -53,6 +55,11 @@ class StatsTest(unittest.TestCase):
 
 
 class CardsTest(unittest.TestCase):
+    def test_journey_marks_only_ongoing_rows(self):
+        cfg = {"journey": [{"name": "A", "role": "r", "period": "2025 to now"},
+                           {"name": "B", "role": "r", "period": "2024"}]}
+        self.assertEqual(journey(cfg).count(">NOW<"), 1)
+
     def test_all_cards_are_valid_svg_for_empty_account(self):
         s = summarize(user_with({}), TODAY)
         for svg in (hero(CFG, 2026), stats_card(CFG, s), top(CFG, s), journey(CFG)):
